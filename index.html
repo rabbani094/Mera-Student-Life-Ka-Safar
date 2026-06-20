@@ -1,0 +1,245 @@
+<!--
+  YE WEBSITE TUMHARI HAI — ISKO EDIT KARNE KA TARIKA:
+
+  1. Iss file ko kisi text/code editor se kholo (phone par "Acode" app, ya laptop par Notepad/VS Code).
+  2. Jo text dikh raha hai niche (naam, dates, post titles, baatein) — use seedha edit kar do.
+  3. NAYA BLOG POST ADD KARNA HO TOH:
+     - "NOTES & TIPS" section mein jao
+     - Ek pura <article class="card ..."> block copy karo (<article se </article> tak)
+     - Use paste karo "ADD NEW POST HERE" comment ke upar
+     - Subject class badlo (card-phy / card-chem / card-math / card-eng / card-urdu)
+     - Title aur text apna likh do. Bas, ho gaya — koi coding nahi chahiye.
+  4. EXAM DATE BADALNI HO toh sabse niche <script> mein "examDate" line dhundo aur date change karo.
+  5. Save karke browser mein file kholo (double-click) — changes turant dikhenge.
+
+  ISKO LIVE (poori duniya ke liye accessible) BANANE KE LIYE:
+  - GitHub Pages ya Netlify par free account banao, ye file upload karo (filename "index.html" hi rakhna)
+  - Account, content, domain — sab kuch hamesha tumhara control mein rahega, koi bhi platform isko le nahi sakta
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rabbani — Dobara Koshish, BSEB Feb 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EAF0F3;
+    --paper-line: #CCDAE2;
+    --ink: #1B2A4A;
+    --ink-soft: #4B5C76;
+    --gold: #B97D1F;
+    --maroon: #8C2F39;
+    --card-bg: #FFFFFF;
+    --phy: #2E6F8E;
+    --chem: #3F7D52;
+    --math: #B97D1F;
+    --eng: #6B4E8E;
+    --urdu: #8C2F39;
+    --display: 'Courier Prime', monospace;
+    --body: 'Lora', serif;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 38px, var(--paper-line) 38px 39px);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: var(--maroon); }
+  a:focus-visible, button:focus-visible{ outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* ---- HALL TICKET HERO ---- */
+  .hallticket-wrap{ display:flex; justify-content:center; padding: 56px 18px 28px; }
+  .hallticket{
+    width:100%;
+    max-width: 640px;
+    background: var(--card-bg);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    padding: 26px 26px 22px;
+    box-shadow: 7px 7px 0 var(--paper-line);
+  }
+  .ht-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom: 18px; }
+  .ht-eyebrow{
+    font-family: var(--display); font-size: 0.7rem; letter-spacing: 0.12em;
+    color: var(--ink-soft); text-transform: uppercase; padding-top: 4px;
+  }
+  .stamp{
+    font-family: var(--display); font-size: 0.68rem; font-weight:700; letter-spacing: 0.06em;
+    color: var(--maroon); border: 2px solid var(--maroon); padding: 5px 11px;
+    border-radius: 3px; transform: rotate(-6deg); display:inline-block; text-transform:uppercase;
+  }
+  .ht-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 14px 18px;
+    border-top: 1px dashed var(--paper-line); border-bottom: 1px dashed var(--paper-line);
+    padding: 16px 0; margin-bottom: 18px;
+  }
+  .ht-field{ display:flex; flex-direction:column; gap:3px; }
+  .ht-field.wide{ grid-column: 1 / -1; }
+  .ht-label{ font-family: var(--display); font-size:0.65rem; letter-spacing:0.08em; color: var(--ink-soft); text-transform:uppercase; }
+  .ht-value{ font-size: 1rem; font-weight:600; }
+  .ht-countdown{ text-align:center; margin: 6px 0 18px; }
+  #days-left{ font-family: var(--display); font-size: 2.8rem; font-weight:700; color: var(--gold); line-height:1; }
+  .ht-countdown-label{ display:block; font-family: var(--display); font-size:0.68rem; letter-spacing:0.1em; color: var(--ink-soft); text-transform:uppercase; margin-top:4px; }
+  .ht-strike{ display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .strike-fail{ font-family: var(--display); font-size:0.8rem; color: var(--maroon); text-decoration: line-through; }
+  .arrow{ color: var(--ink-soft); }
+  .strike-pass{ font-family: var(--display); font-size:0.8rem; color: var(--gold); font-weight:700; }
+
+  /* ---- DIARY / ABOUT ---- */
+  .diary{
+    max-width: 640px; margin: 28px auto 0; padding: 22px 26px;
+    background: var(--card-bg); border-left: 5px solid var(--maroon); border-radius: 2px;
+  }
+  .diary h2{ font-family: var(--display); text-transform:uppercase; font-size:0.85rem; letter-spacing:0.08em; color: var(--ink-soft); margin: 0 0 12px; }
+  .diary p{ font-size:1.05rem; margin: 0 0 14px; }
+  .diary p:first-of-type{ font-style: italic; }
+  .diary p:last-child{ margin-bottom:0; }
+
+  /* ---- NOTES & TIPS ---- */
+  .notes{ max-width: 980px; margin: 40px auto 0; padding: 0 18px; }
+  .notes h2{ font-family: var(--display); text-transform:uppercase; font-size:0.95rem; letter-spacing:0.08em; color: var(--ink-soft); text-align:center; margin-bottom:6px; }
+  .notes-intro{ text-align:center; max-width:560px; margin: 0 auto 26px; color: var(--ink-soft); }
+  .card-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap:18px; }
+  .card{
+    background: var(--card-bg); border-radius:4px; padding: 18px 18px 16px;
+    border-top: 6px solid var(--tab-color, var(--ink));
+    box-shadow: 0 1px 3px rgba(27,42,74,0.08);
+    transition: transform .15s ease;
+  }
+  .card:hover{ transform: translateY(-3px); }
+  .card-phy{ --tab-color: var(--phy); }
+  .card-chem{ --tab-color: var(--chem); }
+  .card-math{ --tab-color: var(--math); }
+  .card-eng{ --tab-color: var(--eng); }
+  .card-urdu{ --tab-color: var(--urdu); }
+  .card-tab{
+    font-family: var(--display); font-size:0.62rem; letter-spacing:0.1em;
+    color: var(--tab-color, var(--ink)); text-transform:uppercase; font-weight:700; margin-bottom:8px; display:block;
+  }
+  .card h3{ font-size: 1.05rem; margin: 0 0 8px; }
+  .card p{ font-size: 0.92rem; color: var(--ink-soft); margin:0; }
+  .card-date{ display:block; font-family: var(--display); font-size:0.6rem; color: var(--ink-soft); margin-top:10px; letter-spacing:0.04em; }
+
+  footer{ text-align:center; padding: 44px 18px 50px; color: var(--ink-soft); }
+  footer p{ margin: 4px 0; }
+  footer .footer-sub{ font-family: var(--display); font-size:0.7rem; letter-spacing:0.04em; }
+
+  @media (max-width: 520px){
+    .ht-grid{ grid-template-columns: 1fr; }
+    #days-left{ font-size: 2.3rem; }
+    .hallticket{ padding: 20px 18px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hallticket-wrap">
+    <div class="hallticket">
+      <div class="ht-top">
+        <span class="ht-eyebrow">Revision Hall Ticket</span>
+        <span class="stamp">2nd Attempt</span>
+      </div>
+      <div class="ht-grid">
+        <div class="ht-field"><span class="ht-label">Candidate</span><span class="ht-value">Rabbani</span></div>
+        <div class="ht-field"><span class="ht-label">Board</span><span class="ht-value">BSEB, Bihar</span></div>
+        <div class="ht-field"><span class="ht-label">Target Exam</span><span class="ht-value">February 2027</span></div>
+        <div class="ht-field wide"><span class="ht-label">Subjects</span><span class="ht-value">Physics · Chemistry · Math · English · Urdu</span></div>
+      </div>
+      <div class="ht-countdown">
+        <span id="days-left">--</span>
+        <span class="ht-countdown-label">Days Left</span>
+      </div>
+      <div class="ht-strike">
+        <span class="strike-fail">Fail — Feb 2026</span>
+        <span class="arrow">→</span>
+        <span class="strike-pass">Pass — Feb 2027</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="diary">
+      <h2>Meri Kahani</h2>
+      <p>Feb 2026 mein exam diya tha. Result acha nahi aaya — bahut bure number se fail ho gaya. Wo din aasan nahi tha.</p>
+      <p>Lekin ek attempt kahani khatam nahi karta. Ab Bhagalpur mein coaching kar raha hoon, subah Physics-English, dopahar Math-Chemistry, aur raat ko Urdu khud se. Ye website mera apna safar hai — jo seekh raha hoon, wahi yahan likh rahaa hoon.</p>
+      <p>Goal simple hai: February 2027 mein pass hona hai.</p>
+    </section>
+
+    <section class="notes">
+      <h2>Notes &amp; Tips</h2>
+      <p class="notes-intro">Yahan apni padhai ke notes, tareeke aur galtiyan share karunga — taaki koi aur jo second attempt de raha ho, use bhi kaam aaye.</p>
+
+      <div class="card-grid">
+        <article class="card card-phy">
+          <span class="card-tab">Physics</span>
+          <h3>Numericals roz ek topic se</h3>
+          <p>Sirf theory padhne se number nahi aate. Har din ek chapter ke 5 numerical solve karna shuru kiya — formula yaad rehta hai aur exam mein dar kam lagta hai.</p>
+          <span class="card-date">June 2026</span>
+        </article>
+
+        <article class="card card-chem">
+          <span class="card-tab">Chemistry</span>
+          <h3>Organic ko diagram se samjho</h3>
+          <p>Reactions ko sirf likh kar yaad karne se bhool jata tha. Ab har reaction ka chhota diagram banata hoon — yaad rehta hai zyada time tak.</p>
+          <span class="card-date">June 2026</span>
+        </article>
+
+        <article class="card card-math">
+          <span class="card-tab">Math</span>
+          <h3>Formula sheet apni banao</h3>
+          <p>Coaching ki formula sheet copy karne se kaam nahi chalta. Apne haath se ek chhoti sheet banayi — jo galti hoti hai wahi usme likhta hoon.</p>
+          <span class="card-date">June 2026</span>
+        </article>
+
+        <article class="card card-eng">
+          <span class="card-tab">English</span>
+          <h3>Grammar se mat daro</h3>
+          <p>English sabse zyada dar lagta tha. Ab roz 10 minute grammar ke basic rules revise karta hoon — chhoti shuruaat, par farak dikh raha hai.</p>
+          <span class="card-date">June 2026</span>
+        </article>
+
+        <article class="card card-urdu">
+          <span class="card-tab">Urdu</span>
+          <h3>Raat 9:45 ka fixed slot</h3>
+          <p>Urdu ki coaching nahi hai, isliye ye sabse zyada chhootta tha. Ab raat 9:45-10:45 ka fixed time rakha hai — bina miss kiye.</p>
+          <span class="card-date">June 2026</span>
+        </article>
+        <!-- ADD NEW POST HERE: ek pura <article class="card ..."> block upar se copy karke yahan paste karo -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Apna safar, apne control mein.</p>
+    <p class="footer-sub">Banaya gaya — Rabbani ke liye, Rabbani dwara.</p>
+  </footer>
+
+  <script>
+    // Exam date badalni ho toh yahan date change karo (YYYY-MM-DD format mein)
+    const examDate = new Date('2027-02-01T00:00:00');
+    const daysLeftEl = document.getElementById('days-left');
+    function updateCountdown(){
+      const now = new Date();
+      const diffMs = examDate - now;
+      const days = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      daysLeftEl.textContent = days;
+    }
+    updateCountdown();
+  </script>
+
+</body>
+</html>
